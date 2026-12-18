@@ -66,21 +66,41 @@ form{display:grid;gap:10px;margin-top:15px}input,select,textarea{width:100%;padd
 </div></div>
 <script>
 const WHATSAPP_NUMBER="97517573346"; // Kelyu Collection WhatsApp number (Bhutan country code +975)
-const products=[
- {id:1,name:"Everyday Lip Gloss",cat:"Makeup",price:399,desc:"Sample listing · Choose your shade"},
- {id:2,name:"Skin Evolution Foundation",cat:"Makeup",price:750,desc:"Sample listing · Add shade options"},
- {id:3,name:"Hydrating Face Cream",cat:"Skincare",price:650,desc:"Sample listing · Add product details"},
- {id:4,name:"Beauty Accessories",cat:"Accessories",price:250,desc:"Sample listing · Add colour options"},
- {id:5,name:"Soft Everyday Earrings",cat:"Accessories",price:199,desc:"Sample listing · Add item details"},
- {id:6,name:"Fashion Top",cat:"Clothing",price:850,desc:"Sample listing · Add size options"},
- {id:7,name:"Loose Setting Powder",cat:"Makeup",price:600,desc:"Sample listing · Add shade options"},
- {id:8,name:"Daily Sunscreen",cat:"Skincare",price:550,desc:"Sample listing · Add product details"}
-];
+let products=[];
+
+async function loadProducts(){
+ try{
+  const response=await fetch("products.json");
+  if(!response.ok) throw new Error("Products not found");
+  const data=await response.json();
+
+  products=data.map((p,index)=>({
+   id:index+1,
+   name:p.name,
+   cat:/lip|makeup|beauty/i.test(p.category||"")?"Makeup":p.category||"All",
+   price:Number(p.price)||0,
+   desc:p.description||"",
+   image:p.image||""
+  }));
+renderProducts();
+ }catch(error){
+  
+  document.getElementById("products").innerHTML=
+   "<p>Products are temporarily unavailable. Please check back soon.</p>";
+ }
+}
 let cart=[];
 const fmt=n=>"Nu. "+Number(n).toLocaleString("en-IN");
 function renderProducts(cat="All"){
  const list=cat==="All"?products:products.filter(p=>p.cat===cat);
- document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="product-art" aria-label="Product photo placeholder">K</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${fmt(p.price)}</div><button onclick="add(${p.id})">Add to bag</button></article>`).join("");
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <article class="product">
+  ${p.image?`<img src="${p.image}" alt="${p.name}" style="width:100%;height:170px;object-fit:contain;background:#fff6f8">`:`<div class="product-art">K</div>`}
+  <h3>${p.name}</h3>
+  <p>${p.desc}</p>
+  <div class="price">${fmt(p.price)}</div>
+  <button onclick="add(${p.id})">Add to bag</button>
+ </article>`).join("");
 }
 function add(id){const p=products.find(x=>x.id===id);const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});updateCart();}
 function updateCart(){document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-line"><span>${x.name} × ${x.qty}</span><span>${fmt(x.price*x.qty)} <button onclick="removeItem(${x.id})">Remove</button></span></div>`).join(""):"<p class='hint'>Your bag is empty. Add a product to get started.</p>";document.getElementById("total").textContent=fmt(cart.reduce((s,x)=>s+x.price*x.qty,0));}
@@ -89,6 +109,6 @@ function openCart(){document.getElementById("cartModal").classList.add("open");u
 function closeCart(){document.getElementById("cartModal").classList.remove("open");}
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.cat);}));
 document.getElementById("checkout").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert("Your shopping bag is empty.");return;}const f=new FormData(e.target);const lines=cart.map(x=>`${x.name} x ${x.qty} - ${fmt(x.price*x.qty)}`).join("\\n");const msg=`KELYU COLLECTION ORDER REQUEST\\n\\n${lines}\\n\\nTotal: ${fmt(cart.reduce((s,x)=>s+x.price*x.qty,0))}\\nName: ${f.get("name")}\\nPhone: ${f.get("phone")}\\nLocation: ${f.get("address")}\\nPreference: ${f.get("delivery")}\\nNotes: ${f.get("notes")||"None"}\\n\\nPlease confirm availability and payment details.`;const whatsappUrl="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);window.open(whatsappUrl,"_blank","noopener");});
-document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
+document.getElementById("year").textContent=new Date().getFullYear();loadProducts();updateCart();
 </script>
 </body></html>
