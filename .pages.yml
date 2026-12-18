@@ -1,0 +1,27 @@
+media:
+  input: assets
+  output: /assets
+
+content:
+  - name: products
+    label: Products
+    type: file
+    path: products.json
+    list: true
+    fields:
+      - name: name
+        label: Product name
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+      - name: price
+        label: Price (Nu.)
+        type: number
+      - name: description
+        label: Description
+        type: text
+      - name: image
+        label: Product photo
+        type: image
