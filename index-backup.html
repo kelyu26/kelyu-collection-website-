@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8e9ed">
+<title>Kelyu Collection | Online Boutique Bhutan</title>
+<meta name="description" content="Shop beauty, skincare, accessories and fashion at Kelyu Collection, Bhutan.">
+<style>
+:root{--pink:#f7e8ed;--pink2:#efd1db;--ink:#211b1d;--muted:#74686c;--cream:#fffdfd;--line:#eadde1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1120px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand img{width:58px;height:58px;object-fit:contain}.brand strong{font-family:Georgia,serif;font-size:23px;letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+nav{display:flex;gap:18px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-size:13px}
+.cart-btn,.primary{border:0;background:var(--ink);color:white;padding:11px 16px;border-radius:4px;cursor:pointer;font-size:13px}
+.hero{background:linear-gradient(110deg,#faedf1,#fff8fa);padding:52px 20px}.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:10px;color:#946b79}.hero h1{font-family:Georgia,serif;font-size:clamp(36px,6vw,62px);font-weight:400;line-height:1.03;margin:12px 0}.hero p{color:var(--muted);line-height:1.7;max-width:490px;font-size:14px}.hero-art{background:#fff;border:1px solid #f0dfe5;padding:22px;text-align:center;border-radius:50% 50% 4px 4px;max-width:320px;margin:auto}.hero-art img{width:100%;max-height:250px;object-fit:contain}
+main{max-width:1120px;margin:auto;padding:36px 20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}.section-head h2{font:400 32px Georgia,serif;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:6px 0 0}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 26px}.chip{background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:30px;font-size:12px;cursor:pointer}.chip.active{background:var(--pink);border-color:var(--pink2)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{border:1px solid var(--line);background:white;padding:12px;border-radius:5px}.product-art{height:170px;background:linear-gradient(135deg,#f9edf1,#fff9fa);display:flex;align-items:center;justify-content:center;color:#b58d9b;font:30px Georgia,serif}.product h3{font:17px Georgia,serif;margin:12px 0 5px}.product p{font-size:11px;color:var(--muted);min-height:28px;margin:0 0 9px}.price{font-weight:bold;font-size:13px;margin-bottom:10px}.product button{width:100%;background:#fff;border:1px solid #bfa5ae;padding:9px;cursor:pointer;border-radius:3px}
+.info{background:#fbf3f5;border:1px solid var(--line);padding:22px;margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.info h3{font:18px Georgia,serif;margin:0 0 8px}.info p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+footer{background:#211b1d;color:white;padding:28px 20px;text-align:center;margin-top:40px}footer p{font-size:12px;color:#e4d9dd;line-height:1.6}.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;padding:16px;overflow:auto}.modal.open{display:block}.panel{background:white;max-width:560px;margin:30px auto;padding:22px;border-radius:7px}.panel-head{display:flex;justify-content:space-between;align-items:center}.panel h2{font:26px Georgia,serif;margin:0}.close{border:0;background:none;font-size:25px;cursor:pointer}.cart-line{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;font-size:13px;gap:10px}.cart-line button{border:0;background:none;text-decoration:underline;cursor:pointer;color:#8a5368}.total{display:flex;justify-content:space-between;font-weight:bold;padding:16px 0}
+form{display:grid;gap:10px;margin-top:15px}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:3px;font:13px Arial}label{font-size:12px;color:var(--muted)}.hint{font-size:11px;color:var(--muted);line-height:1.5}.notice{background:#fff6f8;padding:10px;font-size:12px;color:#775965;line-height:1.5}
+@media(max-width:760px){nav{display:none}.hero-inner{grid-template-columns:1fr;text-align:center}.hero p{margin:0 auto 18px}.hero-art{max-width:220px}.products{grid-template-columns:repeat(2,1fr)}.product-art{height:135px}.info{grid-template-columns:1fr}.brand strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand"><img src="assets/kelyu-logo.webp" alt="Kelyu Collection logo"><div><strong>Kelyu Collection</strong><small>BEAUTY · STYLE · LITTLE JOYS</small></div></div>
+ <nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#delivery">Delivery</a></nav>
+ <button class="cart-btn" onclick="openCart()">Bag (<span id="count">0</span>)</button>
+</div></header>
+<section class="hero"><div class="hero-inner">
+ <div><div class="eyebrow">A little something lovely</div><h1>Find your<br>everyday beauty.</h1><p>Discover beauty, skincare, accessories and fashion favourites at Kelyu Collection. Carefully selected with love in Bhutan.</p><a href="#shop"><button class="primary">Explore the collection</button></a></div>
+ <div class="hero-art"><img src="assets/kelyu-logo.webp" alt="Kelyu Collection"></div>
+</div></section>
+<main>
+ <section id="shop"><div class="section-head"><div><h2>Shop the collection</h2><p>Browse our latest picks and customer favourites.</p></div></div>
+ <div class="categories" id="categories">
+  <button class="chip active" data-cat="All">All items</button><button class="chip" data-cat="Makeup">Makeup</button><button class="chip" data-cat="Skincare">Skincare</button><button class="chip" data-cat="Accessories">Accessories</button><button class="chip" data-cat="Clothing">Clothing</button>
+ </div>
+ <div class="products" id="products"></div>
+ <p class="hint" style="margin-top:16px">These are sample listings to show the store layout. Replace them with your actual product photos, names, shades and prices before publishing.</p>
+ </section>
+ <section class="info" id="about">
+  <div><h3>Welcome to Kelyu</h3><p>Your online shopping destination for beauty, skincare, accessories and fashion in Bhutan.</p></div>
+  <div id="delivery"><h3>Delivery & pickup</h3><p>Delivery and pickup arrangements are confirmed with you after your order. Please check the final delivery charge before payment.</p></div>
+  <div><h3>Need help?</h3><p>Have a question about a shade, size or product? Contact us through your usual Kelyu Collection social page.</p></div>
+ </section>
+</main>
+<footer><strong style="font:22px Georgia,serif">Kelyu Collection</strong><p>Thank you for shopping with us. Made with love in Bhutan 🇧🇹<br>© <span id="year"></span> Kelyu Collection</p></footer>
+<div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-label="Shopping cart"><div class="panel">
+ <div class="panel-head"><h2>Your shopping bag</h2><button class="close" onclick="closeCart()" aria-label="Close">&times;</button></div>
+ <div id="cartItems"></div><div class="total"><span>Total</span><span id="total">Nu. 0</span></div>
+ <div class="notice">Submitting an order sends your item list and delivery details to the store contact once a WhatsApp number is added. Payment is not collected on this demo website.</div>
+ <form id="checkout">
+  <label>Your full name<input required name="name" placeholder="Full name"></label>
+  <label>Phone number<input required name="phone" placeholder="Your contact number"></label>
+  <label>Delivery location<textarea required name="address" rows="2" placeholder="Town / village and delivery details"></textarea></label>
+  <label>Delivery preference<select name="delivery"><option>Thimphu delivery</option><option>Outside Thimphu</option><option>Pickup</option></select></label>
+  <label>Notes (optional)<textarea name="notes" rows="2" placeholder="Shade, colour or other request"></textarea></label>
+  <button class="primary" type="submit">Prepare order message</button>
+ </form>
+ <p class="hint">Before launch, add the shop's WhatsApp number in the website settings/code. You can also use this form as an order request and confirm payment manually.</p>
+</div></div>
+<script>
+const WHATSAPP_NUMBER="97517573346"; // Kelyu Collection WhatsApp number (Bhutan country code +975)
+const products=[
+ {id:1,name:"Everyday Lip Gloss",cat:"Makeup",price:399,desc:"Sample listing · Choose your shade"},
+ {id:2,name:"Skin Evolution Foundation",cat:"Makeup",price:750,desc:"Sample listing · Add shade options"},
+ {id:3,name:"Hydrating Face Cream",cat:"Skincare",price:650,desc:"Sample listing · Add product details"},
+ {id:4,name:"Beauty Accessories",cat:"Accessories",price:250,desc:"Sample listing · Add colour options"},
+ {id:5,name:"Soft Everyday Earrings",cat:"Accessories",price:199,desc:"Sample listing · Add item details"},
+ {id:6,name:"Fashion Top",cat:"Clothing",price:850,desc:"Sample listing · Add size options"},
+ {id:7,name:"Loose Setting Powder",cat:"Makeup",price:600,desc:"Sample listing · Add shade options"},
+ {id:8,name:"Daily Sunscreen",cat:"Skincare",price:550,desc:"Sample listing · Add product details"}
+];
+let cart=[];
+const fmt=n=>"Nu. "+Number(n).toLocaleString("en-IN");
+function renderProducts(cat="All"){
+ const list=cat==="All"?products:products.filter(p=>p.cat===cat);
+ document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="product-art" aria-label="Product photo placeholder">K</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${fmt(p.price)}</div><button onclick="add(${p.id})">Add to bag</button></article>`).join("");
+}
+function add(id){const p=products.find(x=>x.id===id);const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});updateCart();}
+function updateCart(){document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-line"><span>${x.name} × ${x.qty}</span><span>${fmt(x.price*x.qty)} <button onclick="removeItem(${x.id})">Remove</button></span></div>`).join(""):"<p class='hint'>Your bag is empty. Add a product to get started.</p>";document.getElementById("total").textContent=fmt(cart.reduce((s,x)=>s+x.price*x.qty,0));}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart();}
+function openCart(){document.getElementById("cartModal").classList.add("open");updateCart();}
+function closeCart(){document.getElementById("cartModal").classList.remove("open");}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.cat);}));
+document.getElementById("checkout").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert("Your shopping bag is empty.");return;}const f=new FormData(e.target);const lines=cart.map(x=>`${x.name} x ${x.qty} - ${fmt(x.price*x.qty)}`).join("\\n");const msg=`KELYU COLLECTION ORDER REQUEST\\n\\n${lines}\\n\\nTotal: ${fmt(cart.reduce((s,x)=>s+x.price*x.qty,0))}\\nName: ${f.get("name")}\\nPhone: ${f.get("phone")}\\nLocation: ${f.get("address")}\\nPreference: ${f.get("delivery")}\\nNotes: ${f.get("notes")||"None"}\\n\\nPlease confirm availability and payment details.`;const whatsappUrl="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);window.open(whatsappUrl,"_blank","noopener");});
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
+</script>
+</body></html>
