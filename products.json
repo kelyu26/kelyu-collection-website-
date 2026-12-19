@@ -49,5 +49,18 @@
         "stock": 2
       }
     ]
+  },
+  {
+    "name": "Sun flower Natural kit",
+    "category": "Lash",
+    "price": 650,
+    "description": "144pcs D Curl Natural Eyelash Set, Includes 11-13mm Single Lashes With Lash Glue And Tweezers, DIY At Home",
+    "image": "/assets/6FF134D1-A830-4392-98F8-AE912B1B2E02.jpeg",
+    "shades": [
+      {
+        "number": "Sunflower",
+        "stock": 10
+      }
+    ]
   }
 ]
