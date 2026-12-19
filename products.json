@@ -4,7 +4,17 @@
     "category": "Lipgloss ",
     "price": 299,
     "description": "HERORANGE Lustrous Water Mirror Lip Glaze 🌷\nJuicy glass lips in one swipe. Light water texture with high mirror shine, gives natural color and makes lips look soft, plump, and fresh. \n•  Mirror shine: glossy glass lip effect\n•  Not sticky: lightweight and comfortable\n•  Moisturizing: lips stay soft, not dry\n•  Long lasting tint: color remains after shine fades\n",
-    "image": "/assets/935065741_1630558888297286_3217945527139678246_n.webp"
+    "image": "/assets/935065741_1630558888297286_3217945527139678246_n.webp",
+    "shades": [
+      {
+        "number": "2",
+        "stock": 2
+      },
+      {
+        "number": "5",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Gege bear lip glaze ",
