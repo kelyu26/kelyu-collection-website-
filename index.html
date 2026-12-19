@@ -72,7 +72,13 @@ For orders and enquiries, message us anytime.
   <label>Your full name<input required name="name" placeholder="Full name"></label>
   <label>Phone number<input required name="phone" placeholder="Your contact number"></label>
   <label>Delivery location<textarea required name="address" rows="2" placeholder="Town / village and delivery details"></textarea></label>
-  <label>Delivery preference<select name="delivery"><option>Thimphu delivery</option><option>Outside Thimphu</option><option>Pickup</option></select></label>
+  <label>Delivery preference
+<select name="delivery" id="deliveryOption">
+<option value="thimphu" data-fee="0">Thimphu delivery – Fee paid on receipt</option>
+<option value="jigme" data-fee="50">Jigme Delivery Service – Nu. 50</option>
+<option value="yuma" data-fee="89">Yuma Delivery Service – Nu. 89</option>
+</select>
+</label>
   <label>Notes (optional)<textarea name="notes" rows="2" placeholder="Shade, colour or other request"></textarea></label>
   <button class="primary" type="submit">Prepare order message</button>
  </form>
@@ -117,12 +123,50 @@ function renderProducts(cat="All"){
  </article>`).join("");
 }
 function add(id){const p=products.find(x=>x.id===id);const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});updateCart();}
-function updateCart(){document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-line"><span>${x.name} × ${x.qty}</span><span>${fmt(x.price*x.qty)} <button onclick="removeItem(${x.id})">Remove</button></span></div>`).join(""):"<p class='hint'>Your bag is empty. Add a product to get started.</p>";document.getElementById("total").textContent=fmt(cart.reduce((s,x)=>s+x.price*x.qty,0));}
+function updateCart(){
+ const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const option=document.getElementById("deliveryOption");
+ const fee=Number(option.selectedOptions[0].dataset.fee)||0;
+ document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-line"><span>${x.name} × ${x.qty}</span><span>${fmt(x.price*x.qty)} <button onclick="removeItem(${x.id})">Remove</button></span></div>`).join(""):"<p class='hint'>Your bag is empty. Add a product to get started.</p>";
+ document.getElementById("total").textContent=fmt(subtotal+fee);
+}
+ document.getElementById("deliveryOption").addEventListener("change",updateCart);
 function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart();}
 function openCart(){document.getElementById("cartModal").classList.add("open");updateCart();}
 function closeCart(){document.getElementById("cartModal").classList.remove("open");}
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.cat);}));
-document.getElementById("checkout").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert("Your shopping bag is empty.");return;}const f=new FormData(e.target);const lines=cart.map(x=>`${x.name} x ${x.qty} - ${fmt(x.price*x.qty)}`).join("\\n");const msg=`KELYU COLLECTION ORDER REQUEST\\n\\n${lines}\\n\\nTotal: ${fmt(cart.reduce((s,x)=>s+x.price*x.qty,0))}\\nName: ${f.get("name")}\\nPhone: ${f.get("phone")}\\nLocation: ${f.get("address")}\\nPreference: ${f.get("delivery")}\\nNotes: ${f.get("notes")||"None"}\\n\\nPlease confirm availability and payment details.`;const whatsappUrl="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);window.open(whatsappUrl,"_blank","noopener");});
+ 
+document.getElementById("checkout").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!cart.length){alert("Your shopping bag is empty.");return;}
+
+ const f=new FormData(e.target);
+ const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const option=document.getElementById("deliveryOption");
+ const selected=option.selectedOptions[0];
+ const fee=Number(selected.dataset.fee)||0;
+ const lines=cart.map(x=>`${x.name} x ${x.qty} - ${fmt(x.price*x.qty)}`).join("\n");
+ const delivery=selected.textContent;
+ const msg=`KELYU COLLECTION ORDER REQUEST
+
+${lines}
+
+Subtotal: ${fmt(subtotal)}
+Delivery: ${delivery}
+Delivery fee: ${fee===0?"To be confirmed / paid on receipt":fmt(fee)}
+TOTAL: ${fmt(subtotal+fee)}
+
+Name: ${f.get("name")}
+Phone: ${f.get("phone")}
+Location: ${f.get("address")}
+Notes: ${f.get("notes")||"None"}
+
+Please confirm availability and payment details.`;
+
+ const whatsappUrl="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
+ window.open(whatsappUrl,"_blank","noopener");
+});
 document.getElementById("year").textContent=new Date().getFullYear();loadProducts();updateCart();
 </script>
 </body></html>
