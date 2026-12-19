@@ -25,3 +25,14 @@ content:
       - name: image
         label: Product photo
         type: image
+      - name: shades
+        label: Shades and stock
+        type: object
+        list: true
+        fields:
+          - name: number
+            label: Shade number
+            type: string
+          - name: stock
+            label: Stock quantity
+            type: number
