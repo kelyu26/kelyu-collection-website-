@@ -100,7 +100,10 @@ async function loadProducts(){
    cat:/lip|makeup|beauty/i.test(p.category||"")?"Makeup":p.category||"All",
    price:Number(p.price)||0,
    desc:p.description||"",
-   image:p.image||""
+
+image:p.image||"",
+
+shades:p.shades||[]
   }));
 renderProducts();
  }catch(error){
