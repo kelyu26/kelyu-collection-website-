@@ -8,11 +8,15 @@
     "shades": [
       {
         "number": "2",
-        "stock": 2
+        "stock": 1
       },
       {
         "number": "5",
-        "stock": 1
+        "stock": 2
+      },
+      {
+        "number": "3",
+        "stock": 3
       }
     ]
   },
@@ -21,13 +25,29 @@
     "category": "Lipgloss",
     "price": 350,
     "description": "GEGE BEAR Moist Ice Through Lip Glaze 🧸\nIcy mirror shine with juicy color in one swipe. Watery moist texture, lips look glossy, plump, and fresh. \n•  Water mirror shine: clear icy glossy finish\n•  Moist and hydrating: not dry on lips\n•  Lightweight: not sticky, very comfortable\n•  Rich color: pigmented, tint lasts long\n•  Cute bear cap: pink crystal packaging",
-    "image": "/assets/IMG_2047.jpeg"
+    "image": "/assets/IMG_2047.jpeg",
+    "shades": [
+      {
+        "number": "4",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Herorange shimmer lipgloss",
     "category": "Lipgloss",
     "price": 299,
     "description": "LJUY Transparent Lip Gloss 🍑\nCrystal glass shine with very sheer, natural color. Lips look juicy, plump, and moisturized. Perfect alone for no-makeup look, or over lipstick and lipliner.\nShades in pic:\n•  01 Crystal Glass: clear glass shine\n•  02 Peach Frozen: soft peach pink\n•  03 Orange Soda: fresh orange peach\n•  Transparent shine: radiant glass lip effect\n•  Moisturizing: smooth lip honey texture\n•  Lightweight: not heavy, comfortable\n•  Natural look: sheer color, suits daily use\n•  Plump effect: makes lip lines look less",
-    "image": "/assets/IMG_2054.jpeg"
+    "image": "/assets/IMG_2054.jpeg",
+    "shades": [
+      {
+        "number": "5",
+        "stock": 2
+      },
+      {
+        "number": "6",
+        "stock": 2
+      }
+    ]
   }
 ]
